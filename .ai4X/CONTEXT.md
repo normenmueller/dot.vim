@@ -68,9 +68,8 @@ Profiles:
 - `vimrc`: selector precedence, conditional plugin declarations, shared config,
   profile sourcing, platform theme initialization.
 - `profiles/*.vim`: five profile-specific UI and theme modules.
-- `autoload/nemmarkdown.vim`: narrow wrapper around Vim's built-in Markdown
-  fold expression that excludes a closing YAML frontmatter delimiter from
-  Setext-heading detection.
+- `autoload/nemmarkdown.vim`: Markdown fold wrapper and optional terminal
+  preview of the current buffer using Glow.
 - `autoload/nemprofile.vim`: shared Lightline, NERDTree, native UI, and theme
   construction helpers.
 - `autoload/nemui.vim`: Crafted profile native statusline/tabline functions.
@@ -114,6 +113,11 @@ because the helper is a function. Evidence: `autoload/nemprofile.vim` and
 Markdown folding delegates to Vim's built-in `MarkdownFold()` implementation.
 A small wrapper suppresses only its false Setext-heading match immediately
 before the closing delimiter of YAML frontmatter at the start of a document.
+
+Markdown preview is shared across profiles. A buffer-local mapping delegates to
+`nemmarkdown#preview()`, which streams the current buffer to the optional Glow
+CLI via Vim's `:write !` without saving or replacing the buffer. It is scoped
+to terminal Vim; no plugin declarations, theme selection or GUI behavior change.
 
 `bin/use-profile` validates against actual profile files. With default sync it
 runs `bin/sync-plugins` before atomically persisting selection, so a failed new

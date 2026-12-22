@@ -8,7 +8,9 @@ complexity explicitly requires more.
 
 # Snapshot
 
-- Observed 2026-12-19 CET. Local plugin maintenance complete.
+- Observed 2026-12-22 CET: remote `trunk` head verified at `b803bfd`.
+- The local plugin maintenance facts below are the 2026-12-19 snapshot;
+  the current Mac worktree, profile selection and plugin health are UNKNOWN.
 - Branch `trunk`. This handoff follows `8118b8c`, which matched live
   `origin/trunk` at the start of maintenance. The worktree was clean on entry.
 - Active selection `lightline` in ignored `profile.local.vim`, no environment
@@ -17,7 +19,18 @@ complexity explicitly requires more.
 - Runtime configuration and profile selection unchanged. The user requested
   a commit, push and cold start. Only this handoff changed in Git.
 
-# Completed Work
+# Active Work — Markdown Preview
+
+- User authorized a review PR for optional Glow integration on a separate branch.
+- Current unsaved Markdown buffer is streamed to Glow via `:write !`; the
+  mapping is buffer-local and profile-independent. No plugin changes.
+- Isolated Vim Tiny PTY tests with a stub viewer verified named/unnamed and
+  read-only buffers plus nonzero shell exit: exact current text, interactive
+  terminal input, original file unchanged, modified flag retained.
+- Full Vimscript execution, real Glow rendering/paging, and macOS/Ghostty
+  integration are UNVERIFIED. Validate on the active Mac before merging.
+
+# Completed Work (2026-12-19)
 
 - Ran `:PlugUpdate --sync` for all 11 installed plugins and reviewed
   `:PlugDiff`. Three advanced and eight were already current.
@@ -29,7 +42,7 @@ complexity explicitly requires more.
   `:CocUpdateSync` upgraded it from 1.9.17 to 1.9.19. coc-highlight remained
   current at 2.0.5. Both versions matched npm's latest tags at verification.
 
-# Verification
+# Verification (2026-12-19)
 
 - All 11 checkouts were clean and matched their fetched upstream revisions.
   Installed directories matched the active profile's declarations exactly.
@@ -63,4 +76,5 @@ complexity explicitly requires more.
 
 - Follow BEHAVIOR's startup protocol. Check Git history and live `origin/trunk`
   for publication, then recheck local selection and plugin health.
-- No outstanding work or open decisions. Await a new task.
+- Open: review the Markdown preview PR, then test on real Vim/Ghostty with
+  long tables and unsaved changes. Do not merge before acceptance.

@@ -68,10 +68,24 @@ verification, troubleshooting, and `--no-sync` usage.
 | `:Git` | Open Fugitive's Git summary |
 | `<Space>rn` | Rename the current symbol through CoC |
 | `<Space>o` | Toggle the CoC outline |
+| `<leader>mp` | Preview the current Markdown buffer in terminal Vim (optional Glow) |
 
 Completion is intentionally manual. Press `<C-Space>` to request it. See the
 [CoC and language-server guide](docs/coc-lsp.md) for navigation, diagnostics,
 and the complete shared mapping set.
+
+## Markdown preview
+
+Install [Glow](https://github.com/charmbracelet/glow) separately if desired
+(`brew install glow` on macOS, or use the package for your Linux distribution).
+Glow must be on Vim's PATH; no new Vim plugin is required.
+
+In a Markdown buffer in terminal Vim, press `<leader>mp` (`\mp` with the
+default leader) to render the current text, including unsaved changes, at the
+terminal width. With the default pager (`less`), press `q` to exit, then Enter
+if Vim prompts. The preview does not save the file or replace the buffer.
+Run the mapping again to refresh. The preview is terminal-only; the MacVim
+GUI reports that limitation without changing the buffer.
 
 ## Maintenance
 
