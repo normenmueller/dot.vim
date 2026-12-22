@@ -8,27 +8,28 @@ complexity explicitly requires more.
 
 # Snapshot
 
-- Observed 2026-12-22 CET: remote `trunk` head verified at `b803bfd`.
-- The local plugin maintenance facts below are the 2026-12-19 snapshot;
-  the current Mac worktree, profile selection and plugin health are UNKNOWN.
-- Branch `trunk`. This handoff follows `8118b8c`, which matched live
-  `origin/trunk` at the start of maintenance. The worktree was clean on entry.
-- Active selection `lightline` in ignored `profile.local.vim`, no environment
-  override. Both ~/.vim and ~/.vimrc resolve to this repository.
-- Vim 9.2 (MacVim build, patches 1-1252) on macOS arm64, Node v26.15.1.
-- Runtime configuration and profile selection unchanged. The user requested
-  a commit, push and cold start. Only this handoff changed in Git.
+- Observed 2026-12-22 CET. PR #3 merged into remote `trunk` at
+  `b2159c2249b2c7d9529e953d89b53298ed027892`; GitHub merge and trunk verified.
+- User tested the feature branch locally in Ghostty, reported success, and
+  explicitly approved merging. Local branch/worktree after the merge is UNKNOWN.
+- Last observed local environment (2026-12-19): `lightline`, no environment
+  override, Vim 9.2 (MacVim build, patches 1-1252) on macOS arm64, Node v26.15.1.
+  Both ~/.vim and ~/.vimrc resolved to this repository. Current plugin health
+  and profile selection were not rechecked.
 
-# Active Work — Markdown Preview
+# Completed Work — Markdown Preview (2026-12-22)
 
-- User authorized a review PR for optional Glow integration on a separate branch.
-- Current unsaved Markdown buffer is streamed to Glow via `:write !`; the
-  mapping is buffer-local and profile-independent. No plugin changes.
-- Isolated Vim Tiny PTY tests with a stub viewer verified named/unnamed and
-  read-only buffers plus nonzero shell exit: exact current text, interactive
-  terminal input, original file unchanged, modified flag retained.
-- Full Vimscript execution, real Glow rendering/paging, and macOS/Ghostty
-  integration are UNVERIFIED. Validate on the active Mac before merging.
+- PR #3 adds optional Glow preview through a shared autoload helper and
+  buffer-local `<leader>mp`; unsaved text is streamed via `:write !`.
+- No profile, plugin declaration, or existing Markdown folding changes.
+  The MacVim GUI is deliberately outside the preview scope.
+- Four isolated Vim Tiny PTY tests with a stub viewer verified named/unnamed
+  and read-only buffers plus nonzero shell exit: exact current text,
+  interactive terminal input, original file unchanged, modified flag retained.
+- Real terminal Vim/Glow/Ghostty operation accepted by the user. Individual
+  checklist items, other profiles, GUI guard, and fresh plugin health were
+  not separately attested. Do not treat them as independently verified.
+- README and CONTEXT describe the merged implementation and optional dependency.
 
 # Completed Work (2026-12-19)
 
@@ -76,5 +77,6 @@ complexity explicitly requires more.
 
 - Follow BEHAVIOR's startup protocol. Check Git history and live `origin/trunk`
   for publication, then recheck local selection and plugin health.
-- Open: review the Markdown preview PR, then test on real Vim/Ghostty with
-  long tables and unsaved changes. Do not merge before acceptance.
+- Markdown preview is complete and accepted; no outstanding implementation.
+- If the local checkout is still on the feature branch, switch to trunk and
+  fast-forward from origin after confirming the worktree is clean.
