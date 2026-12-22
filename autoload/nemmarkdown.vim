@@ -9,3 +9,24 @@ function! nemmarkdown#fold() abort
 
   return MarkdownFold()
 endfunction
+
+function! nemmarkdown#preview() abort
+  if &l:filetype !=# 'markdown' || &l:buftype !=# ''
+    echoerr 'Markdown preview requires a Markdown editing buffer'
+    return
+  endif
+  if has('gui_running')
+    echoerr 'Markdown preview requires terminal Vim'
+    return
+  endif
+  if !executable('glow')
+    echoerr 'Markdown preview requires glow on PATH'
+    return
+  endif
+
+  " Stream the current buffer, including unsaved edits, to the terminal pager.
+  execute '%write !glow -p -w ' . &columns . ' -'
+  if v:shell_error != 0
+    echoerr 'Glow preview failed (exit ' . v:shell_error . ')'
+  endif
+endfunction

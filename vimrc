@@ -247,6 +247,7 @@ augroup my_filetypes
 
 
   autocmd FileType markdown setlocal foldlevel=0 foldexpr=nemmarkdown#fold()
+  autocmd FileType markdown nnoremap <buffer> <silent> <leader>mp :call nemmarkdown#preview()<CR>
 augroup END
 
 " Enable the folding provided by Vim's built-in Markdown ftplugin.
