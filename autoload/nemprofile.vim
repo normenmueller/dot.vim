@@ -43,6 +43,8 @@ function! nemprofile#configure_nerdtree() abort
   let g:NERDTreeChDirMode = 2
   let g:NERDTreeQuitOnOpen = 0
   let g:NERDTreeAutoDeleteBuffer = 1
+  let g:NERDTreeAutoDeleteBuffer = 1
+  let g:NERDTreeCascadeSingleChildDir = 0
 
   nmap <leader>d :NERDTreeToggle<CR>
   nmap <leader>f :NERDTreeFind<CR>
